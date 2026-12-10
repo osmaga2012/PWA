@@ -12,6 +12,18 @@ on:
           - client-a
           - both
         default: client-b
+  push:
+    branches:
+      - master
+    paths:
+      - '**.cs'
+      - '**.razor'
+      - '**.css'
+      - '**.json'
+      - '**.html'
+      - '**.js'
+      - '**.csproj'
+      - '.github/workflows/deploy-multitenant.yml'
 
 permissions:
   contents: read
@@ -70,7 +82,7 @@ jobs:
           retention-days: 2
 
   deploy-client-a:
-    if: inputs.deploy_target == 'client-a' || inputs.deploy_target == 'both'
+    if: github.event_name == 'push' || inputs.deploy_target == 'client-a' || inputs.deploy_target == 'both'
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -169,7 +181,7 @@ jobs:
           log-level: standard
 
   deploy-client-b:
-    if: inputs.deploy_target == 'client-b' || inputs.deploy_target == 'both'
+    if: github.event_name == 'push' || inputs.deploy_target == 'client-b' || inputs.deploy_target == 'both'
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -215,6 +227,13 @@ jobs:
           cfg.setdefault("ApiSettings", {})["BaseUrl"] = api
           cfg["TenantID"] = tenant
           brand = cfg.setdefault("Branding", {})
+          brand["CompanyName"] = os.environ.get("COMPANY_NAME", "").strip() or brand.get("CompanyName", "CRM")
+          brand["ApplicationTitle"] = os.environ.get("APP_TITLE", "").strip() or brand.get("ApplicationTitle", "CRM")
+          # El cliente B no utiliza logo ni imágenes: no heredar valores del cliente A.
+          logo_path = os.environ.get("LOGO_PATH", "").strip()
+          if not logo_path or not logo_path.endswith("logo-mazarron.png"):
+              raise SystemExit("CLIENT_B_LOGO_PATH debe apuntar a logo-mazarron.png")
+          brand["LogoPath"] = logo_path
           company_name = os.environ.get("COMPANY_NAME", "").strip()
           app_title = os.environ.get("APP_TITLE", "").strip()
           if not company_name:
@@ -265,6 +284,7 @@ jobs:
 
           config = json.loads(Path("./site/appsettings.json").read_text(encoding="utf-8"))
           brand = config.get("Branding", {})
+          assert brand.get("LogoPath", "").endswith("logo-mazarron.png"), "B debe usar logo-mazarron.png"
           assert brand.get("LogoPath", "").endswith("logo-mazarron.png"), "La ruta del logo de B no es correcta"
           assert brand.get("LogoPath", "") != "", "B debe tener un logo configurado"
           assert brand.get("LoginImagePath", "") == "", "B no debe tener imagen de acceso"
