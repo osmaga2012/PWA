@@ -234,6 +234,16 @@ jobs:
           if not logo_path or not logo_path.endswith("logo-mazarron.png"):
               raise SystemExit("CLIENT_B_LOGO_PATH debe apuntar a logo-mazarron.png")
           brand["LogoPath"] = logo_path
+          company_name = os.environ.get("COMPANY_NAME", "").strip()
+          app_title = os.environ.get("APP_TITLE", "").strip()
+          if not company_name:
+              raise SystemExit("CLIENT_B_COMPANY_NAME está vacío; se cancela para evitar heredar la marca de otro cliente")
+          if not app_title:
+              raise SystemExit("CLIENT_B_APP_TITLE está vacío; se cancela para evitar heredar la marca de otro cliente")
+          brand["CompanyName"] = company_name
+          brand["ApplicationTitle"] = app_title
+          # El cliente B no utiliza logo ni imágenes: no heredar valores del cliente A.
+          brand["LogoPath"] = os.environ.get("LOGO_PATH", "").strip()
           brand["LoginImagePath"] = ""
           brand["HomeImagePath"] = ""
           brand["ShowLoginImage"] = False
@@ -275,6 +285,8 @@ jobs:
           config = json.loads(Path("./site/appsettings.json").read_text(encoding="utf-8"))
           brand = config.get("Branding", {})
           assert brand.get("LogoPath", "").endswith("logo-mazarron.png"), "B debe usar logo-mazarron.png"
+          assert brand.get("LogoPath", "").endswith("logo-mazarron.png"), "La ruta del logo de B no es correcta"
+          assert brand.get("LogoPath", "") != "", "B debe tener un logo configurado"
           assert brand.get("LoginImagePath", "") == "", "B no debe tener imagen de acceso"
           assert brand.get("HomeImagePath", "") == "", "B no debe tener imagen de portada"
           assert brand.get("ShowLoginImage") is False, "La imagen de acceso debe estar desactivada"

@@ -2,9 +2,6 @@
 name: Desplegar Gestion Maritima en Azure
 
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
 
 permissions:
