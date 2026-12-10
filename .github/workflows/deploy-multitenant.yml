@@ -193,7 +193,7 @@ jobs:
 
       - name: Apply client B configuration
         env:
-          API_BASE_URL: ${{ vars.CLIENT_B_API_BASE_URL }}
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
           TENANT_ID: ${{ vars.TENANT_ID }}
           COMPANY_NAME: ${{ vars.CLIENT_B_COMPANY_NAME }}
           APP_TITLE: ${{ vars.CLIENT_B_APP_TITLE }}
@@ -230,7 +230,10 @@ jobs:
           brand["CompanyName"] = os.environ.get("COMPANY_NAME", "").strip() or brand.get("CompanyName", "CRM")
           brand["ApplicationTitle"] = os.environ.get("APP_TITLE", "").strip() or brand.get("ApplicationTitle", "CRM")
           # El cliente B no utiliza logo ni imágenes: no heredar valores del cliente A.
-          brand["LogoPath"] = ""
+          logo_path = os.environ.get("LOGO_PATH", "").strip()
+          if not logo_path or not logo_path.endswith("logo-mazarron.png"):
+              raise SystemExit("CLIENT_B_LOGO_PATH debe apuntar a logo-mazarron.png")
+          brand["LogoPath"] = logo_path
           brand["LoginImagePath"] = ""
           brand["HomeImagePath"] = ""
           brand["ShowLoginImage"] = False
@@ -271,7 +274,7 @@ jobs:
 
           config = json.loads(Path("./site/appsettings.json").read_text(encoding="utf-8"))
           brand = config.get("Branding", {})
-          assert brand.get("LogoPath", "") == "", "B no debe tener logo"
+          assert brand.get("LogoPath", "").endswith("logo-mazarron.png"), "B debe usar logo-mazarron.png"
           assert brand.get("LoginImagePath", "") == "", "B no debe tener imagen de acceso"
           assert brand.get("HomeImagePath", "") == "", "B no debe tener imagen de portada"
           assert brand.get("ShowLoginImage") is False, "La imagen de acceso debe estar desactivada"
@@ -285,13 +288,13 @@ jobs:
       - name: Deploy client B via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: ${{ vars.CLIENT_B_FTP_HOST }}
-          username: ${{ vars.CLIENT_B_FTP_USER }}
-          password: ${{ secrets.CLIENT_B_FTP_PASSWORD }}
+          server: ${{ vars.CPANEL_FTP_HOST }}
+          username: ${{ vars.CPANEL_FTP_USER }}
+          password: ${{ secrets.CPANEL_FTP_PASSWORD }}
           protocol: ftps
           port: 21
           local-dir: ./site/
-          server-dir: ${{ vars.CLIENT_B_FTP_DIR }}
+          server-dir: ${{ vars.CPANEL_FTP_DIR }}
           dangerous-clean-slate: false
           dry-run: false
           log-level: standard
