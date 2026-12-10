@@ -177,7 +177,7 @@
                                 <MudSelectItem Value="@(string.Empty)">Sin empresa asignada</MudSelectItem>
                                 @foreach (var empresa in empresas)
                                 {
-                                    <MudSelectItem Value="@empresa.CodigoEmpresa">@empresa.NombreB - @empresa.NombreArmador</MudSelectItem>
+                                    <MudSelectItem Value="@empresa.CodigoEmpresa">(@empresa.CodigoEmpresa) @empresa.NombreB - @empresa.NombreArmador</MudSelectItem>
                                 }
                             </MudSelect>
 
