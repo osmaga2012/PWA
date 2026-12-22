@@ -17,6 +17,7 @@ public partial class DetalleUsuario : ComponentBase
     [Inject] private AuthenticationStateProvider AuthenticationStateProvider { get; set; } = default!;
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
     [Inject] private ISnackbar Snackbar { get; set; } = default!;
+    [Inject] private IDialogService DialogService { get; set; } = default!;
 
     private MudForm form = default!;
     private bool isLoading = true;
@@ -30,6 +31,48 @@ public partial class DetalleUsuario : ComponentBase
     private bool EsNuevo => EsRutaNuevo();
     private bool EsEmpresaLimitada => currentUser?.TipoUsuario == TipoUsuarioDto.Empresa;
     private string NombrePantalla => ObtenerNombrePantalla();
+    private string EmpresaSeleccionadaTexto => ObtenerEmpresaSeleccionadaTexto();
+
+    private string ObtenerEmpresaSeleccionadaTexto()
+    {
+        if (string.IsNullOrWhiteSpace(usuario.CodigoEmpresa))
+            return "Sin empresa asignada";
+
+        var empresa = empresas.FirstOrDefault(e => e.CodigoEmpresa == usuario.CodigoEmpresa);
+        return empresa == null
+            ? usuario.CodigoEmpresa
+            : $"({empresa.CodigoEmpresa}) {empresa.NombreB} - {empresa.NombreArmador}";
+    }
+
+    private async Task AbrirSelectorEmpresa()
+    {
+        if (EsEmpresaLimitada) return;
+
+        var options = new DialogOptions
+        {
+            FullWidth = true,
+            MaxWidth = MaxWidth.Medium,
+            CloseOnEscapeKey = true
+        };
+
+        var dialog = await DialogService.ShowAsync<SelectorEmpresaDialog>(
+            "Seleccionar empresa",
+            new DialogParameters(),
+            options);
+        var result = await dialog.Result;
+
+        if (result is { Canceled: false, Data: EmpresasDto empresaSeleccionada })
+        {
+            usuario.CodigoEmpresa = empresaSeleccionada.CodigoEmpresa;
+            StateHasChanged();
+        }
+    }
+
+    private void QuitarEmpresa()
+    {
+        if (!EsEmpresaLimitada)
+            usuario.CodigoEmpresa = string.Empty;
+    }
 
     protected override async Task OnParametersSetAsync()
     {
