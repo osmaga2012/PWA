@@ -104,6 +104,11 @@ namespace PWA.Pages
             StateHasChanged();
         }
 
+        private void VolverAEmbarcaciones()
+        {
+            NavigationManager.NavigateTo($"{NavigationManager.BaseUri}barcos");
+        }
+
         private void LimpiarFormulario()
         {
             _tramiteActivo = new BarcosTramitesDto();
