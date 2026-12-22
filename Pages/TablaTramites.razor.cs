@@ -9,7 +9,8 @@ namespace PWA.Pages
     {
         [Parameter] public List<BarcosTramitesDto> Tramites { get; set; } = new();
         [Parameter] public EventCallback<BarcosTramitesDto> OnTramiteSeleccionado { get; set; }
-        [Parameter] public BarcosDto Barco { get; set; } 
+        [Parameter] public BarcosDto? Barco { get; set; }
+        [Parameter] public string? CodigoBarco { get; set; } 
 
         private async Task OnItemChanged(BarcosTramitesDto tramite)
         {
@@ -52,9 +53,18 @@ namespace PWA.Pages
             // o dispara un evento que el padre pueda escuchar.
             var tramite = new BarcosTramitesDto();
 
-            tramite.Id = Guid.Empty; // Nuevo trámite, sin ID aún
-            tramite.CodigoBarco = Barco.CodigoBarco;
-            tramite.CodigoEmpresa = string.IsNullOrEmpty(Barco.CodigoEmpresa) ? "" : Barco.CodigoEmpresa;    
+            tramite.Id = Guid.Empty;
+
+            // La ruta /barcos/{CodigoBarco}/tramites no incluye CodigoEmpresa.
+            // Por eso, el código del barco se toma del parámetro de ruta y
+            // los datos adicionales se utilizan solo si el objeto está cargado.
+            if (Barco == null && !int.TryParse(CodigoBarco, out _))
+                return;
+
+            tramite.CodigoBarco = Barco?.CodigoBarco
+                ?? (int.TryParse(CodigoBarco, out var codigoBarco) ? codigoBarco : 0);
+            tramite.CodigoEmpresa = Barco?.CodigoEmpresa ?? string.Empty;
+
             await OnTramiteSeleccionado.InvokeAsync(tramite);
         }
     }
