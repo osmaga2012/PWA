@@ -9,9 +9,17 @@
             <MudText Typo="Typo.h6" Class="fw-bold">Trámites del barco</MudText>
             <MudText Typo="Typo.body2" Color="Color.Secondary">@barco?.NombreB</MudText>
         </div>
-        <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Outlined">
-            @tramites.Count
-        </MudChip>
+        <div class="d-flex align-center gap-2">
+            <MudButton Variant="Variant.Text"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.ArrowBack"
+                       OnClick="VolverAEmbarcaciones">
+                Volver a embarcaciones
+            </MudButton>
+            <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Outlined">
+                @tramites.Count
+            </MudChip>
+        </div>
     </div>
 
     <MudHidden Breakpoint="Breakpoint.MdAndUp">
