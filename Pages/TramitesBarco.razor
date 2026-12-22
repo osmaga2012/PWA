@@ -23,7 +23,7 @@
     </div>
 
     <MudHidden Breakpoint="Breakpoint.MdAndUp">
-        <TablaTramites Tramites="@tramites" OnTramiteSeleccionado="SeleccionarTramite" Barco="@barco" />
+        <TablaTramites Tramites="@tramites" OnTramiteSeleccionado="SeleccionarTramite" Barco="@barco" CodigoBarco="@CodigoBarco" />
 
         @if (_mobileEditorOpen)
         {
@@ -56,7 +56,7 @@
         <MudGrid>
 
             <MudItem xs="6">
-                <TablaTramites Tramites="@tramites.ToList()" OnTramiteSeleccionado="SeleccionarTramite" Barco="@barco" />
+                <TablaTramites Tramites="@tramites.ToList()" OnTramiteSeleccionado="SeleccionarTramite" Barco="@barco" CodigoBarco="@CodigoBarco" />
             </MudItem>
             <MudItem xs="6">
                 <FormularioTramite Model="@tramite"
