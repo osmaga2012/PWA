@@ -168,18 +168,36 @@
                                 <MudSelectItem Value="@("Gestoria")">Gestoria</MudSelectItem>
                             </MudSelect>
 
-                            <MudSelect T="string"
-                                       Label="Empresa"
-                                       Variant="Variant.Outlined"
-                                       Margin="Margin.Dense"
-                                       @bind-Value="usuario.CodigoEmpresa"
-                                       Disabled="@EsEmpresaLimitada">
-                                <MudSelectItem Value="@(string.Empty)">Sin empresa asignada</MudSelectItem>
-                                @foreach (var empresa in empresas)
-                                {
-                                    <MudSelectItem Value="@empresa.CodigoEmpresa">(@empresa.CodigoEmpresa) @empresa.NombreB - @empresa.NombreArmador</MudSelectItem>
-                                }
-                            </MudSelect>
+                            <MudTextField T="string"
+                                          Label="Empresa asignada"
+                                          Value="@EmpresaSeleccionadaTexto"
+                                          Variant="Variant.Outlined"
+                                          Margin="Margin.Dense"
+                                          ReadOnly="true"
+                                          Disabled="@EsEmpresaLimitada"
+                                          Adornment="Adornment.End"
+                                          AdornmentIcon="@Icons.Material.Filled.Search"
+                                          OnAdornmentClick="AbrirSelectorEmpresa"
+                                          HelperText="Busca por código, nombre o armador." />
+                            @if (!EsEmpresaLimitada)
+                            {
+                                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                                    <MudButton Variant="Variant.Outlined"
+                                               Color="Color.Primary"
+                                               StartIcon="@Icons.Material.Filled.Business"
+                                               OnClick="AbrirSelectorEmpresa">
+                                        @(string.IsNullOrWhiteSpace(usuario.CodigoEmpresa) ? "Seleccionar empresa" : "Cambiar empresa")
+                                    </MudButton>
+                                    @if (!string.IsNullOrWhiteSpace(usuario.CodigoEmpresa))
+                                    {
+                                        <MudButton Variant="Variant.Text"
+                                                   Color="Color.Default"
+                                                   OnClick="QuitarEmpresa">
+                                            Quitar
+                                        </MudButton>
+                                    }
+                                </MudStack>
+                            }
 
                             <MudStack Row="true" AlignItems="AlignItems.Center" Class="usuario-detalle-switch">
                                 <MudSwitch T="bool" @bind-Value="usuario.Activo" Color="Color.Primary" />
