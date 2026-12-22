@@ -167,15 +167,7 @@
                                        OnClick="@(() => NavigarATramites(e.CodigoBarco))">
                                 Trámites
                             </MudButton>
-                            <AuthorizeView Policy="EsAdmin">
-                                <MudButton Variant="Variant.Text"
-                                           Color="Color.Secondary"
-                                           Size="Size.Small"
-                                           StartIcon="@Icons.Material.Filled.Group"
-                                           OnClick="@(() => NavigarAUsuarios(e.CodigoBarco))">
-                                    Usuarios
-                                </MudButton>
-                            </AuthorizeView>
+
                         </div>
                     </MudPaper>
                 }
@@ -230,10 +222,7 @@
                             <MudIconButton Icon="@Icons.Material.Filled.ReceiptLong" Color="Color.Primary" Size="Size.Small" Class="ms-1"
                                            OnClick="@(() => NavigarATramites(context.CodigoBarco))" />
                         </MudTooltip>
-                        <MudTooltip Text="Usuarios">
-                            <MudIconButton Icon="@Icons.Material.Filled.Group" Color="Color.Default" Size="Size.Small" Class="ms-1"
-                                           OnClick="@(() => NavigarAUsuarios(context.CodigoBarco))" />
-                        </MudTooltip>
+
                     </MudTd>
                 </RowTemplate>
             </MudTable>
