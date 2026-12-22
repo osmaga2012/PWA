@@ -20,20 +20,23 @@
             }
             else
             {
-                <MudList T="string" Dense="true">
+                <MudStack Spacing="1">
                     @foreach (var empresa in _empresasFiltradas)
                     {
-                        <MudListItem T="string"
-                                     OnClick="@(() => Seleccionar(empresa))">
-                            <MudStack Spacing="0">
+                        <MudButton Variant="Variant.Outlined"
+                                   Color="Color.Default"
+                                   FullWidth="true"
+                                   Class="justify-start"
+                                   OnClick="@(() => Seleccionar(empresa))">
+                            <MudStack Spacing="0" AlignItems="AlignItems.Start">
                                 <MudText Typo="Typo.body1">@empresa.NombreB</MudText>
                                 <MudText Typo="Typo.caption" Color="Color.Secondary">
                                     @empresa.CodigoEmpresa · @empresa.NombreArmador
                                 </MudText>
                             </MudStack>
-                        </MudListItem>
+                        </MudButton>
                     }
-                </MudList>
+                </MudStack>
             }
         </MudStack>
     </DialogContent>
