@@ -159,13 +159,6 @@
                         }
                         <MudDivider Class="my-2" />
                         <div class="barco-card__actions">
-                            <MudButton Variant="Variant.Text"
-                                       Color="Color.Default"
-                                       Size="Size.Small"
-                                       StartIcon="@Icons.Material.Filled.Edit"
-                                       OnClick="@(() => NavigarAEditar(e.CodigoBarco))">
-                                Editar
-                            </MudButton>
                             <MudButton Variant="Variant.Filled"
                                        Color="Color.Primary"
                                        Size="Size.Small"
@@ -233,10 +226,6 @@
                         }
                     </MudTd>
                     <MudTd DataLabel="Acciones" Class="text-end">
-                        <MudTooltip Text="Editar">
-                            <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Default" Size="Size.Small"
-                                           OnClick="@(() => NavigarAEditar(context.CodigoBarco))" />
-                        </MudTooltip>
                         <MudTooltip Text="Trámites">
                             <MudIconButton Icon="@Icons.Material.Filled.ReceiptLong" Color="Color.Primary" Size="Size.Small" Class="ms-1"
                                            OnClick="@(() => NavigarATramites(context.CodigoBarco))" />
