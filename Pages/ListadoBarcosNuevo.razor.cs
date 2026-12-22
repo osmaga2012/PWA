@@ -217,9 +217,6 @@ namespace PWA.Pages
 private void NavigarATramites(int codigoBarco) =>
             NavigationManager.NavigateTo($"barcos/{codigoBarco}/tramites");
 
-        private void NavigarAEditar(int codigoBarco) =>
-            NavigationManager.NavigateTo($"barcos/{codigoBarco}/editar");
-
         private void NavigarAUsuarios(int codigoBarco) =>
             NavigationManager.NavigateTo($"barcos/{codigoBarco}/usuarios");
 
