@@ -1,0 +1,43 @@
+<MudDialog>
+    <DialogContent>
+        <MudStack Spacing="3">
+            <MudText Typo="Typo.body2" Color="Color.Secondary">
+                Busca la empresa por código, nombre o armador y selecciónala para asignarla al usuario.
+            </MudText>
+            <MudTextField @bind-Value="_filtro"
+                          Label="Buscar empresa"
+                          Placeholder="Código, nombre o armador..."
+                          Variant="Variant.Outlined"
+                          Adornment="Adornment.Start"
+                          AdornmentIcon="@Icons.Material.Filled.Search"
+                          Immediate="true"
+                          Clearable="true" />
+            @if (_empresasFiltradas.Count == 0)
+            {
+                <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Dense="true">
+                    No se han encontrado empresas.
+                </MudAlert>
+            }
+            else
+            {
+                <MudList T="string" Dense="true">
+                    @foreach (var empresa in _empresasFiltradas)
+                    {
+                        <MudListItem T="string"
+                                     OnClick="@(() => Seleccionar(empresa))">
+                            <MudStack Spacing="0">
+                                <MudText Typo="Typo.body1">@empresa.NombreB</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">
+                                    @empresa.CodigoEmpresa · @empresa.NombreArmador
+                                </MudText>
+                            </MudStack>
+                        </MudListItem>
+                    }
+                </MudList>
+            }
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancelar">Cancelar</MudButton>
+    </DialogActions>
+</MudDialog>
