@@ -276,7 +276,8 @@ else
     [Inject] private IJSRuntime JS { get; set; } = default!;
     [Inject] private NavigationManager NavManager { get; set; } = default!;
     [Inject] private IDialogService DialogService { get; set; } = default!;
-    [Inject] private IApiClient<BarcosTramitesDto> tramitesBarcosService { get; set; } = default!;  
+    [Inject] private IApiClient<BarcosTramitesDto> tramitesBarcosService { get; set; } = default!;    
+    [Inject] private AuthenticationStateProvider AuthStateProvider { get; set; } = default!;
 
     private bool _mostrarEditor;
     private BarcosDto? _barcoSeleccionado;
@@ -326,8 +327,19 @@ else
             await ObtenerTramitesBarcos();
             await VerificarEstado();
 
-            // Ajusta la URL según la ruta de tu API
-            noticias = await Http.GetFromJsonAsync<List<NoticiaDto>>("/api/noticias");
+            
+            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            var usuario = authState.User;
+
+            if (usuario.IsInRole("Administrador"))
+            {
+                noticias = await Http.GetFromJsonAsync<List<NoticiaDto>>("/api/noticias");
+            }
+            else
+            {
+                noticias = new List<NoticiaDto>();
+            }
+
         }
         catch
         {
