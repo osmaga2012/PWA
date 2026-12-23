@@ -55,7 +55,12 @@ namespace CRM.App.Sharted.Services
                     requestUrl = $"{requestUrl}?{queryString}";
                 }
 
+                Console.WriteLine($"URL solicitada: {requestUrl}");
+
                 var response = await _httpClient.GetAsync(requestUrl);
+
+                Console.WriteLine($"Código HTTP: {(int)response.StatusCode}");
+
                 if (response.StatusCode == HttpStatusCode.NoContent ||
                     response.Content.Headers.ContentLength == 0)
                 {
@@ -64,8 +69,19 @@ namespace CRM.App.Sharted.Services
                 try
                 {
                     var jsonString = await response.Content.ReadAsStringAsync();
+
                     Console.WriteLine($"Respuesta cruda del servidor: {jsonString}");
-                    return await response.Content.ReadFromJsonAsync<IEnumerable<TDto>>(); //?? Enumerable.Empty<TDto>();
+                    response.EnsureSuccessStatusCode();
+
+                    return JsonSerializer.Deserialize<IEnumerable<TDto>>(
+                        jsonString,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        }) ?? Enumerable.Empty<TDto>();
+
+
+                    //return await response.Content.ReadFromJsonAsync<IEnumerable<TDto>>(); //?? Enumerable.Empty<TDto>();
 
                 }
                 catch (OperationCanceledException error)
