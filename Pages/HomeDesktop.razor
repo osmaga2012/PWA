@@ -68,9 +68,23 @@ else
                         <MudTd DataLabel="Certificado">@context.Certificado</MudTd>
                         <MudTd DataLabel="Estado">
                             @* Accedemos directamente a la propiedad. Si es int/enum, el método GetColorEstado debe recibir ese tipo *@
-                            <MudChip T="string" Color="@GetColorEstado(context.Estado.Value)" Size="Size.Small">
+@*                             <MudChip T="string" Color="@GetColorEstado(context.Estado.Value)" Size="Size.Small">
                                 @GetTextoEstado(context.Estado.Value)
-                            </MudChip>
+                            </MudChip> *@
+                            @if (context.Estado.HasValue)
+                            {
+                                <MudChip T="string"
+                                            Color="@GetColorEstado(context.Estado.Value)"
+                                            Size="Size.Small">
+                                    @GetTextoEstado(context.Estado.Value)
+                                </MudChip>
+                            }
+                            else
+                            {
+                                <MudChip T="string" Color="Color.Default" Size="Size.Small">
+                                    Sin estado
+                                </MudChip>
+                            }
                         </MudTd>
                         <MudTd DataLabel="Inicio">
                             @* Usamos la interpolación de cadenas para evitar el error de delegados *@
@@ -108,9 +122,23 @@ else
                         <MudTd DataLabel="Certificado">@context.Certificado</MudTd>
                         <MudTd DataLabel="Estado">
                             @* Accedemos directamente a la propiedad. Si es int/enum, el método GetColorEstado debe recibir ese tipo *@
-                            <MudChip T="string" Color="@GetColorEstado(context.Estado.Value)" Size="Size.Small">
+@*                             <MudChip T="string" Color="@GetColorEstado(context.Estado.Value)" Size="Size.Small">
                                 @GetTextoEstado(context.Estado.Value)
-                            </MudChip>
+                            </MudChip> *@
+                            @if (context.Estado.HasValue)
+                            {
+                                <MudChip T="string"
+                                            Color="@GetColorEstado(context.Estado.Value)"
+                                            Size="Size.Small">
+                                    @GetTextoEstado(context.Estado.Value)
+                                </MudChip>
+                            }
+                            else
+                            {
+                                <MudChip T="string" Color="Color.Default" Size="Size.Small">
+                                    Sin estado
+                                </MudChip>
+                            }
                         </MudTd>
                         <MudTd DataLabel="Inicio">
                             @* Usamos la interpolación de cadenas para evitar el error de delegados *@
@@ -148,9 +176,23 @@ else
                         <MudTd DataLabel="Certificado">@context.Certificado</MudTd>
                         <MudTd DataLabel="Estado">
                             @* Accedemos directamente a la propiedad. Si es int/enum, el método GetColorEstado debe recibir ese tipo *@
-                            <MudChip T="string" Color="@GetColorEstado(context.Estado.Value)" Size="Size.Small">
+@*                             <MudChip T="string" Color="@GetColorEstado(context.Estado.Value)" Size="Size.Small">
                                 @GetTextoEstado(context.Estado.Value)
-                            </MudChip>
+                            </MudChip> *@
+                            @if (context.Estado.HasValue)
+                            {
+                                <MudChip T="string"
+                                            Color="@GetColorEstado(context.Estado.Value)"
+                                            Size="Size.Small">
+                                    @GetTextoEstado(context.Estado.Value)
+                                </MudChip>
+                            }
+                            else
+                            {
+                                <MudChip T="string" Color="Color.Default" Size="Size.Small">
+                                    Sin estado
+                                </MudChip>
+                            }
                         </MudTd>
                         <MudTd DataLabel="Inicio">
                             @* Usamos la interpolación de cadenas para evitar el error de delegados *@
