@@ -167,7 +167,14 @@ namespace PWA.Pages
         {
 
             //Cargamos los datos del barco de la empresa seleccionada.
-            barco = (await servicioBarcos.GetByIdAsync("api/Barcos/codigo", CodigoBarco));
+            //barco = (await servicioBarcos.GetByIdAsync("api/Barcos/codigo", CodigoBarco));
+
+            var filtroBarco = new Dictionary<string, string>
+            {
+                { "CodigoBarco", CodigoBarco }
+            };
+
+            barco = (await servicioBarcos.GetAllAsync("api/Barcos",filtroBarco)).FirstOrDefault();
 
             //cargamos la configuracion
             var configuraciones = await servicioConfiguracion.GetAllAsync("api/Configuracion")
@@ -179,7 +186,6 @@ namespace PWA.Pages
             //filtro.Add("CodigoEmpresa", CodigoEmpresa);
 
             tramites = (await servicioTramites.GetAllAsync("api/BarcosTramites", filtro)).ToList();
-
             tramite = new();
             tramite.DiasAvisoTramite = configuracion == null ? 0 : configuracion.DiasAntelacionAviso;
 
