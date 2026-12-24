@@ -119,7 +119,7 @@ window.notificationManager = {
     },
 
     // Reemplazado por el flujo real conectado a tus endpoints /api/push/...
-    subscribePush: async function () {
+    subscribePush: async function (tenantId) {
         this.clearLastError();
         try {
             if (!('Notification' in window)) {
@@ -191,7 +191,8 @@ window.notificationManager = {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
+                    'Authorization': `Bearer ${token}`,
+                    'X-Tenant-Id': tenantId
                 },
                 body: JSON.stringify(pushSubscriptionDto)
             });
