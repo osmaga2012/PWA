@@ -3,6 +3,7 @@
 @using System.Security.Claims
 @using Microsoft.AspNetCore.Components.Authorization
 @using PWA.Interfaces
+@inject IConfiguration Configuration
 @inject ICurrentUserService CurrentUserService
 @inject NavigationManager NavManager
 @inject AuthenticationStateProvider AuthStateProvider
@@ -376,7 +377,9 @@
 
     private async Task<bool> SincronizarSuscripcionPushAsync(bool mostrarMensaje)
     {
-        var suscrito = await JS.InvokeAsync<bool>("notificationManager.subscribePush");
+        var tenantId = Configuration["TenantID"];
+    
+        var suscrito = await JS.InvokeAsync<bool>("notificationManager.subscribePush",tenantId);
         var detalleError = suscrito
             ? null
             : await JS.InvokeAsync<string?>("notificationManager.getLastError");
