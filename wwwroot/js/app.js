@@ -192,7 +192,7 @@ window.notificationManager = {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${token}`,
-                    'X-Tenant-Id': tenantId
+                    'X-Tenant-Id': tenantId //Agregamos la cabecera del Tenant correspondiente.
                 },
                 body: JSON.stringify(pushSubscriptionDto)
             });
